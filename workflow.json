@@ -1,0 +1,66 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Customer Inquiry",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "email_agent",
+        "type": "Agent",
+        "label": "Email Support Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "whatsapp_agent",
+        "type": "Agent",
+        "label": "WhatsApp Support Agent",
+        "nodeCategory": "agent"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "email_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "whatsapp_agent"
+      }
+    ]
+  },
+  "agents": {
+    "email_agent": {
+      "agent_id": "69a3e59a1fca737d2fcfdeef",
+      "name": "Email Support Agent",
+      "description": "Fetches incoming customer emails, analyzes intent, searches the business knowledge base for relevant information, drafts context-aware replies for review, and sends approved responses via Gmail.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "69a3e56600c2d274880f7f91",
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_FETCH_EMAILS", "GMAIL_REPLY_TO_THREAD", "GMAIL_SEND_EMAIL"]
+        }
+      ]
+    },
+    "whatsapp_agent": {
+      "agent_id": "69a3e58703492e644552d55d",
+      "name": "WhatsApp Support Agent",
+      "description": "Fetches incoming WhatsApp messages, analyzes customer intent, searches the business knowledge base, drafts intelligent replies for review, and sends approved responses via WhatsApp API.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "69a3e56600c2d274880f7f91",
+      "tool_configs": []
+    }
+  }
+}

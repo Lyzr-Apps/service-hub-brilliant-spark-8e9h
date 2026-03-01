@@ -1,0 +1,54 @@
+{
+  "agent_name": "Email Support Agent",
+  "agent_id": "69a3e59a1fca737d2fcfdeef",
+  "description": "Fetches incoming customer emails, analyzes intent, searches the business knowledge base for relevant information, drafts context-aware replies for review, and sends approved responses via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "action": "string",
+    "emails": [
+      {
+        "id": "string",
+        "from": "string",
+        "subject": "string",
+        "preview": "string",
+        "body": "string",
+        "timestamp": "string",
+        "threadId": "string",
+        "isRead": "boolean"
+      }
+    ],
+    "draft": {
+      "to": "string",
+      "subject": "string",
+      "body": "string",
+      "threadId": "string"
+    },
+    "status": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "action": "The action performed: fetch_emails, draft_reply, send_reply",
+    "emails": [
+      {
+        "id": "sample string",
+        "from": "sample string",
+        "subject": "sample string",
+        "preview": "sample string",
+        "body": "sample string",
+        "timestamp": "sample string",
+        "threadId": "sample string",
+        "isRead": false
+      }
+    ],
+    "draft": {
+      "to": "sample string",
+      "subject": "sample string",
+      "body": "sample string",
+      "threadId": "sample string"
+    },
+    "status": "Status message about the action performed",
+    "message": "Human-readable summary of what was done"
+  }
+}

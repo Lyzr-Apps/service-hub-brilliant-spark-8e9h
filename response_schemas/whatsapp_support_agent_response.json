@@ -1,0 +1,54 @@
+{
+  "agent_name": "WhatsApp Support Agent",
+  "agent_id": "69a3e58703492e644552d55d",
+  "description": "Fetches incoming WhatsApp messages, analyzes customer intent, searches the business knowledge base, drafts intelligent replies for review, and sends approved responses via WhatsApp API.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "action": "string",
+    "messages": [
+      {
+        "id": "string",
+        "from": "string",
+        "contactName": "string",
+        "preview": "string",
+        "body": "string",
+        "timestamp": "string",
+        "conversationId": "string",
+        "isRead": "boolean"
+      }
+    ],
+    "draft": {
+      "to": "string",
+      "contactName": "string",
+      "body": "string",
+      "conversationId": "string"
+    },
+    "status": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "action": "The action performed: fetch_messages, draft_reply, send_reply",
+    "messages": [
+      {
+        "id": "sample string",
+        "from": "sample string",
+        "contactName": "sample string",
+        "preview": "sample string",
+        "body": "sample string",
+        "timestamp": "sample string",
+        "conversationId": "sample string",
+        "isRead": false
+      }
+    ],
+    "draft": {
+      "to": "sample string",
+      "contactName": "sample string",
+      "body": "sample string",
+      "conversationId": "sample string"
+    },
+    "status": "Status message about the action performed",
+    "message": "Human-readable summary of what was done"
+  }
+}

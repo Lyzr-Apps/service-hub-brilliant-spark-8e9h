@@ -1,0 +1,39 @@
+{
+  "agents": {
+    "Email Support Agent": {
+      "agent_id": "69a3e59a1fca737d2fcfdeef",
+      "node_id": "email_agent",
+      "has_knowledge_base": true,
+      "rag_id": "69a3e56600c2d274880f7f91",
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_FETCH_EMAILS", "GMAIL_REPLY_TO_THREAD", "GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ]
+    },
+    "WhatsApp Support Agent": {
+      "agent_id": "69a3e58703492e644552d55d",
+      "node_id": "whatsapp_agent",
+      "has_knowledge_base": true,
+      "rag_id": "69a3e56600c2d274880f7f91",
+      "tool_configs": []
+    }
+  },
+  "knowledge_bases": {
+    "OmniServe Business Docs": {
+      "rag_id": "69a3e56600c2d274880f7f91",
+      "rag_name": "omniservebusinessdocsm1pl",
+      "shared_by": ["69a3e59a1fca737d2fcfdeef", "69a3e58703492e644552d55d"]
+    }
+  },
+  "agent_ids": [
+    "69a3e59a1fca737d2fcfdeef",
+    "69a3e58703492e644552d55d"
+  ],
+  "rag_ids": [
+    "69a3e56600c2d274880f7f91"
+  ]
+}
